@@ -4,6 +4,7 @@ import yt_dlp
 from PyQt6.QtCore import QCoreApplication
 from .models import VideoInfo, FormatInfo, PlaylistEntry, MediaType
 from .ffmpeg_utils import setup_bundled_binaries, find_quickjs
+from .browser_cookies import resolve_cookies_from_browser
 
 
 class _YTDLPLogger:
@@ -279,7 +280,9 @@ def extract_info(
         if qjs_exe:
             opts["js_runtimes"] = {"quickjs": {"path": qjs_exe}}
         if with_cookies and cookies_browser:
-            opts["cookiesfrombrowser"] = (cookies_browser,)
+            resolved_cookies = resolve_cookies_from_browser(cookies_browser)
+            if resolved_cookies:
+                opts["cookiesfrombrowser"] = resolved_cookies
         if ffmpeg_path:
             opts["ffmpeg_location"] = ffmpeg_path
         if log_callback:
@@ -358,7 +361,9 @@ def build_ydl_opts(
         opts["ffmpeg_location"] = ffmpeg_path
 
     if cookies_browser:
-        opts["cookiesfrombrowser"] = (cookies_browser,)
+        resolved_cookies = resolve_cookies_from_browser(cookies_browser)
+        if resolved_cookies:
+            opts["cookiesfrombrowser"] = resolved_cookies
 
     if rate_limit:
         if isinstance(rate_limit, (int, float)):

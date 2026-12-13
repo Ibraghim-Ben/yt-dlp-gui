@@ -13,6 +13,7 @@ from PyQt6.QtCore import QTimer
 from ..utils.config import Config
 from ..utils.theme import load_theme
 from ..core.ffmpeg_utils import validate_ffmpeg
+from ..core.browser_cookies import SUPPORTED_COOKIE_BROWSERS
 
 
 class SettingsDialog(QDialog):
@@ -103,7 +104,7 @@ class SettingsDialog(QDialog):
         form.addRow(self.tr("Rate limit:"), row)
 
         self._cookies_browser = QComboBox()
-        self._cookies_browser.addItems(["", "chrome", "firefox", "edge", "safari", "opera", "brave", "vivaldi", "yandex", "tor", "duckduckgo", "whale"])
+        self._cookies_browser.addItems(["", *SUPPORTED_COOKIE_BROWSERS])
         form.addRow(self.tr("Cookies from browser:"), self._cookies_browser)
 
         hint = QLabel(self.tr("Used for age-restricted or login-required content."))
